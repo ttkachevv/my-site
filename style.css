@@ -1,4 +1,3 @@
-
 /* =========================
    ОСНОВНЫЕ НАСТРОЙКИ
 ========================= */
@@ -15,9 +14,9 @@ html {
 
 body {
     font-family: Arial, sans-serif;
-    background: #ffffff;
-    color: #17251f;
-    line-height: 1.6;
+    background: #0b0f0d;
+    color: #f5f7f5;
+    line-height: 1.7;
 }
 
 .container {
@@ -31,13 +30,29 @@ a {
     color: inherit;
 }
 
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+::selection {
+    background: #b9ed70;
+    color: #101510;
+}
+
 /* =========================
    ШАПКА САЙТА
 ========================= */
 
 .header {
-    background: #17251f;
-    padding: 22px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11, 15, 13, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #202923;
+    padding: 20px 0;
     color: white;
 }
 
@@ -59,11 +74,11 @@ a {
 
 .navigation {
     display: flex;
-    gap: 30px;
+    gap: 25px;
 }
 
 .navigation a {
-    color: #ffffff;
+    color: #c5cec8;
     font-size: 14px;
     transition: 0.3s;
 }
@@ -74,8 +89,8 @@ a {
 
 .header-button {
     background: #b9ed70;
-    color: #17251f;
-    padding: 12px 22px;
+    color: #101510;
+    padding: 11px 22px;
     border-radius: 30px;
     font-weight: bold;
     transition: 0.3s;
@@ -91,21 +106,26 @@ a {
 ========================= */
 
 .hero {
-    min-height: 600px;
-    background: linear-gradient(
-        135deg,
-        #17251f,
-        #31563f
-    );
+    min-height: 650px;
+    background:
+        radial-gradient(
+            circle at 80% 30%,
+            rgba(185, 237, 112, 0.12),
+            transparent 35%
+        ),
+        linear-gradient(135deg, #0b0f0d, #17251d);
     color: white;
-
     display: flex;
     align-items: center;
+    position: relative;
+    overflow: hidden;
 }
 
 .hero-content {
-    max-width: 750px;
-    padding: 100px 0;
+    max-width: 800px;
+    padding: 110px 0;
+    position: relative;
+    z-index: 1;
 }
 
 .subtitle {
@@ -116,9 +136,10 @@ a {
 }
 
 .hero h1 {
-    font-size: clamp(38px, 6vw, 65px);
-    line-height: 1.15;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.12;
     margin: 25px 0;
+    letter-spacing: -2px;
 }
 
 .hero h1 span {
@@ -127,8 +148,8 @@ a {
 }
 
 .hero p {
-    max-width: 580px;
-    color: #d5dfd7;
+    max-width: 620px;
+    color: #b8c4bc;
     font-size: 17px;
     margin-bottom: 35px;
 }
@@ -150,12 +171,13 @@ a {
 
 .button {
     background: #b9ed70;
-    color: #17251f;
+    color: #101510;
 }
 
 .button:hover {
     background: white;
     transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(185, 237, 112, 0.15);
 }
 
 .button-outline {
@@ -165,37 +187,48 @@ a {
 
 .button-outline:hover {
     background: #b9ed70;
-    color: #17251f;
+    color: #101510;
+    transform: translateY(-4px);
 }
 
 /* =========================
-   О КОМПАНИИ
+   ОБЩИЕ СЕКЦИИ
 ========================= */
 
-.about {
+.about,
+.services,
+.portfolio,
+.contacts {
     padding: 100px 0;
-    background: #f7f9f6;
 }
 
 h2 {
-    font-size: 40px;
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.2;
     margin: 15px 0 25px;
-}
-
-.about p {
-    max-width: 750px;
-    color: #66736b;
-    font-size: 17px;
-    line-height: 1.9;
+    letter-spacing: -1px;
 }
 
 /* =========================
-   УСЛУГИ
+   ПОРТФОЛИО
+========================= */
+
+.portfolio {
+    background: #101713;
+}
+
+.portfolio > .container > p {
+    max-width: 700px;
+    color: #aab6ae;
+    font-size: 16px;
+}
+
+/* =========================
+   КАРТОЧКИ
 ========================= */
 
 .services {
-    padding: 100px 0;
-    background: #ffffff;
+    background: #0b0f0d;
 }
 
 .services-grid {
@@ -207,27 +240,44 @@ h2 {
 
 .service-card {
     padding: 35px 30px;
-    border-radius: 15px;
-    background: #f7f9f6;
-    border: 1px solid #e5ebe3;
+    border-radius: 18px;
+    background: #141d17;
+    border: 1px solid #26352a;
     transition: 0.3s;
 }
 
 .service-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 35px rgba(23, 37, 31, 0.1);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
     border-color: #b9ed70;
+    background: #19241c;
 }
 
 .service-card h3 {
-    font-size: 22px;
+    font-size: 21px;
     margin-bottom: 15px;
-    color: #244c37;
+    color: #b9ed70;
 }
 
 .service-card p {
-    color: #66736b;
+    color: #aab6ae;
     font-size: 15px;
+}
+
+/* =========================
+   ОБО МНЕ
+========================= */
+
+.about {
+    background: #101713;
+}
+
+.about p {
+    max-width: 780px;
+    color: #aab6ae;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 15px;
 }
 
 /* =========================
@@ -235,17 +285,23 @@ h2 {
 ========================= */
 
 .contacts {
-    padding: 100px 0;
-    background: #244c37;
+    background:
+        radial-gradient(
+            circle at 80% 50%,
+            rgba(185, 237, 112, 0.1),
+            transparent 40%
+        ),
+        #17251d;
     color: white;
 }
 
 .contacts h2 {
-    font-size: 42px;
+    font-size: clamp(32px, 4vw, 46px);
 }
 
 .contacts > .container > p {
-    color: #d5dfd7;
+    color: #c5cec8;
+    max-width: 650px;
     margin-bottom: 25px;
 }
 
@@ -255,7 +311,7 @@ h2 {
 
 .contact-info p {
     margin-bottom: 15px;
-    color: #d5dfd7;
+    color: #c5cec8;
 }
 
 .contact-info a {
@@ -272,73 +328,22 @@ h2 {
 ========================= */
 
 .footer {
-    background: #17251f;
-    color: #bfcac2;
+    background: #080c09;
+    color: #87948a;
     text-align: center;
     padding: 25px 0;
     font-size: 14px;
+    border-top: 1px solid #202923;
 }
 
 /* =========================
-   АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ
+   МОБИЛЬНОЕ МЕНЮ
 ========================= */
-
-@media (max-width: 768px) {
-
-    .header .container {
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    .navigation {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-    }
-
-    .header-button {
-        display: none;
-    }
-
-    .hero {
-        min-height: 500px;
-    }
-
-    .hero-content {
-        padding: 70px 0;
-    }
-
-    .hero h1 {
-        font-size: 40px;
-    }
-
-    .hero p {
-        font-size: 15px;
-    }
-
-    h2 {
-        font-size: 32px;
-    }
-
-    .services-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .about,
-    .services,
-    .contacts {
-        padding: 70px 0;
-    }
-
-}
-
-
-/* КНОПКА МОБИЛЬНОГО МЕНЮ */
 
 .mobile-menu-button {
     display: none;
     background: #b9ed70;
-    color: #17251f;
+    color: #101510;
     border: none;
     border-radius: 8px;
     padding: 10px 15px;
@@ -346,7 +351,9 @@ h2 {
     cursor: pointer;
 }
 
-/* АНИМАЦИЯ ПОЯВЛЕНИЯ */
+/* =========================
+   АНИМАЦИЯ ПОЯВЛЕНИЯ
+========================= */
 
 .hidden-animation {
     opacity: 0;
@@ -359,29 +366,30 @@ h2 {
     transform: translateY(0);
 }
 
-/* ВСПЛЫВАЮЩАЯ ФОРМА */
+/* =========================
+   ВСПЛЫВАЮЩАЯ ФОРМА
+========================= */
 
 .popup-form {
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: rgba(0, 0, 0, 0.7);
-
+    background: rgba(0, 0, 0, 0.8);
     display: flex;
     justify-content: center;
     align-items: center;
-
     padding: 20px;
 }
 
 .popup-content {
     position: relative;
-    background: white;
-    color: #17251f;
+    background: #141d17;
+    color: #f5f7f5;
     width: 100%;
     max-width: 450px;
     padding: 35px;
-    border-radius: 15px;
+    border: 1px solid #344535;
+    border-radius: 18px;
     animation: popupAppear 0.3s ease;
 }
 
@@ -391,7 +399,7 @@ h2 {
 }
 
 .popup-content > p {
-    color: #66736b;
+    color: #aab6ae;
     margin-bottom: 20px;
 }
 
@@ -401,6 +409,7 @@ h2 {
     top: 12px;
     border: none;
     background: none;
+    color: white;
     font-size: 30px;
     cursor: pointer;
 }
@@ -411,9 +420,16 @@ h2 {
     width: 100%;
     padding: 14px;
     margin-bottom: 15px;
-    border: 1px solid #ddd;
+    background: #0b0f0d;
+    color: white;
+    border: 1px solid #344535;
     border-radius: 7px;
-    font: inherit;
+    outline: none;
+}
+
+.popup-content input:focus,
+.popup-content textarea:focus {
+    border-color: #b9ed70;
 }
 
 .popup-content textarea {
@@ -429,7 +445,7 @@ h2 {
 
 .form-message {
     margin-top: 15px;
-    color: #315f36;
+    color: #b9ed70;
     font-size: 14px;
 }
 
@@ -445,13 +461,24 @@ h2 {
     }
 }
 
-/* МОБИЛЬНАЯ ВЕРСИЯ МЕНЮ */
+/* =========================
+   АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ
+========================= */
 
 @media (max-width: 768px) {
+
+    .header {
+        padding: 16px 0;
+    }
 
     .header .container {
         flex-direction: row;
         flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 21px;
     }
 
     .mobile-menu-button {
@@ -463,6 +490,7 @@ h2 {
         width: 100%;
         flex-direction: column;
         align-items: center;
+        gap: 18px;
         padding: 20px 0;
     }
 
@@ -474,4 +502,96 @@ h2 {
         display: none;
     }
 
+    .hero {
+        min-height: 540px;
+    }
+
+    .hero-content {
+        padding: 80px 0;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+        letter-spacing: -1px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .about,
+    .services,
+    .portfolio,
+    .contacts {
+        padding: 70px 0;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .service-card {
+        padding: 28px 24px;
+    }
+
+    h2 {
+        font-size: 32px;
+    }
+
+    .popup-content {
+        padding: 28px 22px;
+    }
+}
+
+/* =========================
+   УМЕНЬШЕНИЕ АНИМАЦИЙ
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #d8a48f;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.project-link:hover {
+    background: #bd8069;
+    transform: translateY(-2px);
+}
+
+
+/* РОВНОЕ РАСПОЛОЖЕНИЕ КНОПОК В ПОРТФОЛИО */
+#portfolio .services-grid {
+    align-items: stretch;
+}
+
+#portfolio .service-card {
+    display: flex;
+    flex-direction: column;
+}
+
+#portfolio .service-card .project-link {
+    margin-top: auto;
+    align-self: flex-start;
 }
