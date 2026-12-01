@@ -567,8 +567,8 @@ h2 {
     display: inline-block;
     margin-top: 15px;
     padding: 10px 20px;
-    background: #d8a48f;
-    color: white;
+    background: #b9ed70;
+    color: #101510;
     text-decoration: none;
     border-radius: 8px;
     font-weight: 600;
@@ -576,7 +576,7 @@ h2 {
 }
 
 .project-link:hover {
-    background: #bd8069;
+    background: #b9ed70;
     transform: translateY(-2px);
 }
 
